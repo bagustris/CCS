@@ -9,9 +9,8 @@ import glob
 ## COSWARA Data
 df_list = []
 names   = ['ID','STATUS','DIR','DataSet']
-COSWARA_DIR = '/data/Coswara-Data/'
+COSWARA_DIR = '/groups/gac50538/Coswara-Data/'
 join_by = pd.read_csv(COSWARA_DIR + 'combined_data.csv')
-
 
 for path in tqdm(glob.glob(COSWARA_DIR+'Extracted_data/*/*/cough-*.wav')):
     temp = pd.DataFrame(columns=['id', 'DIR'])
@@ -19,6 +18,11 @@ for path in tqdm(glob.glob(COSWARA_DIR+'Extracted_data/*/*/cough-*.wav')):
     temp['DIR'] = [path]
     temp = pd.merge(left=temp, right=join_by, on='id', how='inner')
     temp = temp[['id', 'covid_status', 'DIR']]
+    # if temp['covid_status'] in ['COVID-19', 'positive_mild',
+    #     'positive_moderate', 'positive']:
+    #     temp['covid_status'] = 'positive'
+    # else:
+    #     temp['covid_status'] = 'negative'
     df_list.append(temp.rename(columns={'id':'ID',
         'covid_status':'STATUS', 'DIR':'DIR'}))
 
@@ -29,7 +33,7 @@ CosData.to_csv('../csv/Coswara_dataset.csv', index=False)
 CosData.head()
 
 ## Coughvid Data
-COUGHID_DIR = '/data/Coughvid-Data/'
+COUGHID_DIR = '/groups/gac50538/Coughvid-Data/'
 VidData   = pd.read_csv(os.path.join(COUGHID_DIR, 
                         'metadata_compiled.csv'), header=0)
 VidData   = VidData.loc[VidData['cough_detected'] >= 0.9][['uuid', 'status']]
@@ -41,14 +45,19 @@ notradata = VidData.loc[VidData['status']!='COVID-19'][0:1000]
 VidData   = pd.concat([extradata, notradata], ignore_index= True)
 VidData['DIR'] = COUGHID_DIR + VidData['uuid'] + '.webm'
 VidData['DataSet'] = 'coughvid'
+# if temp['covid_status'] in ['COVID-19', 'positive_mild',
+#     'positive_moderate', 'positive']:
+#     temp['STATUS'] = 'positive'
+# else:
+#     temp['STATUS'] = 'negative'
 VidData.rename(columns={'uuid': 'ID', 'status': 'STATUS'}, inplace=True)
 VidData = VidData.sample(frac=1).reset_index(drop=True)
 VidData.to_csv('../csv/Coughvid_dataset.csv', index=False)
 VidData.head()
 
-## Compare Dat
-compare = '/data/ComParE2021_CCS/wav'
-df = pd.read_csv('/data/ComParE2021_CCS/lab/metaData_CCS_train.csv')
+## Compare Dataset
+compare = '/groups/gac50538/ComParE2021_CCS/wav'
+df = pd.read_csv('/groups/gac50538/ComParE2021_CCS/lab/metaData_CCS_train.csv')
 df_list = []
 for index, row in tqdm(df.iterrows()):
     temp = pd.DataFrame(columns=['ID','STATUS','DIR','DataSet'])

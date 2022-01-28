@@ -27,10 +27,10 @@ def main():
                                                     stratify=y)
     root_dir = os.path.split(args.input)[0]
 
-    df = pd.DataFrame(x_train, columns=["file_path", "class", "sexo", "idade", "nivel_falta_de_ar"])
+    df = pd.DataFrame(x_train, columns=["file_path", "class"])
     df.to_csv(os.path.join(root_dir,'metadata_train.csv'), index=False)
 
-    df = pd.DataFrame(x_test, columns=["file_path", "class", "sexo", "idade", "nivel_falta_de_ar"])
+    df = pd.DataFrame(x_test, columns=["file_path", "class"])
     df.to_csv(os.path.join(root_dir,'metadata_eval.csv'), index=False)
 
 if __name__ == '__main__':
