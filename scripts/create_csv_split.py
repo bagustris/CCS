@@ -12,7 +12,7 @@ names   = ['ID','STATUS','DIR','DataSet']
 COSWARA_DIR = '/groups/gac50538/Coswara-Data/'
 join_by = pd.read_csv(COSWARA_DIR + 'combined_data.csv')
 
-for path in tqdm(glob.glob(COSWARA_DIR+'Extracted_data/*/*/cough-*.wav')):
+for path in tqdm(glob.glob(COSWARA_DIR+'Extracted_data/*/*/cough-*_16k.wav')):
     temp = pd.DataFrame(columns=['id', 'DIR'])
     temp['id'] = [path.split('/')[-2]]
     temp['DIR'] = [path]
