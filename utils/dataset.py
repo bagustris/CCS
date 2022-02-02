@@ -23,10 +23,10 @@ class AugmentWAV(object):
         print(noisetypes)
         self.noisetypes = noisetypes
 
-        self.noisesnr   = {'noise':[0,15],'speech':[13,20],'music':[5,15]}
-        self.numnoise   = {'noise':[1,1], 'speech':[3,7],  'music':[1,1] }
-        self.noiselist  = {}
-        augment_files   = glob.glob(os.path.join(musan_path,'*/*/*.wav'));
+        self.noisesnr = {'noise': [0, 15], 'speech': [13, 20], 'music': [5, 15]}
+        self.numnoise = {'noise': [1, 1], 'speech': [3, 7],  'music': [1, 1] }
+        self.noiselist = {}
+        augment_files = glob.glob(os.path.join(musan_path,'*/*/*.wav'));
 
         for file in augment_files:
             if not file.split('/')[-3] in self.noiselist:
@@ -44,7 +44,7 @@ class AugmentWAV(object):
         clean_db = 10 * numpy.log10(numpy.mean(wav ** 2)+1e-4) 
         numnoise = self.numnoise[noisecat]
         noiselist = random.sample(self.noiselist[noisecat], 
-                        random.randint(numnoise[0],numnoise[1]))
+                        random.randint(numnoise[0], numnoise[1]))
 
         final_noise_audio = None
         for noise in noiselist:
