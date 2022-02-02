@@ -90,13 +90,11 @@ class Dataset(Dataset):
         self.num_test_specaug = num_test_specaug
 
         self.dataset_csv = c.dataset['train_csv'] if train else c.dataset['eval_csv']
-        self.dataset_root = c.dataset['train_data_root_path'] if train else c.dataset['eval_data_root_path']
         if test:
             self.dataset_csv = c.dataset['test_csv']
-            self.dataset_root = c.dataset['test_data_root_path']
 
-        assert os.path.isfile(self.dataset_csv),"Test or Train CSV file don't exists! Fix it in config.json"
-        
+        assert os.path.isfile(self.dataset_csv), (
+            "Test or Train CSV file don't exists! Fix it in config.json")
         
         accepted_temporal_control = ['overlapping', 'padding', 'avgpool', 'speech_t', 'one_window']
         assert (self.c.dataset['temporal_control'] in accepted_temporal_control),"You cannot use the padding_with_max_length option in conjunction with the split_wav_using_overlapping option, disable one of them !!"
@@ -112,7 +110,8 @@ class Dataset(Dataset):
             self.max_seq_len = 0
             min_seq = float('inf')
             for idx in range(len(self.dataset_list)):
-                wav = self.ap.load_wav(os.path.join(self.dataset_root, self.dataset_list[idx][0]))
+                print(f"Loading file {self.dataset_list[idx][0]}")
+                wav = self.ap.load_wav(os.path.join(self.dataset_list[idx][0]))
                 # calculate time step dim using hop length
                 seq_len = int((wav.shape[1]/c.audio['hop_length'])+1)
                 if seq_len > self.max_seq_len:
@@ -143,7 +142,7 @@ class Dataset(Dataset):
             if not self.num_test_additive_noise and not self.num_test_specaug:
                 raise RuntimeError("ERROR: when  test_insert_noise is True, num_test_additive_noise or  num_test_specaug need to be > 0")
             if self.c.dataset['temporal_control'] == 'overlapping' or self.c.dataset['temporal_control'] == 'speech_t':
-                raise RuntimeError("ERROR: Noise insertion in  'temporal_control' overlapping and  speech_t is not supported !! You need implement it !!")
+                raise RuntimeError("ERROR: Noise insertion in  'temporal_control' overlapping and  speech_t is not supported")
         else:
             self.spec_augmenter = None
 
@@ -152,8 +151,11 @@ class Dataset(Dataset):
 
     def __getitem__(self, idx):
         wavfile_name = self.dataset_list[idx][0]
-        wav = self.ap.load_wav(os.path.join(self.dataset_root, wavfile_name))
+        wav = self.ap.load_wav(wavfile_name)
         #print("FILE:", os.path.join(self.dataset_root, self.dataset_list[idx][0]), wav.shape)
+        if wav.nelement() == 0:
+            print(f"File {wavfile_name} is empty, skipping")
+            return None
         class_name = self.dataset_list[idx][1]
         # print('class before transform', class_name)
         if str(class_name) == 'positive':
