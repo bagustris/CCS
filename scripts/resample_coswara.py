@@ -16,17 +16,22 @@ loaded_scaler = pickle.load(
     open('../../detect-cough/models/cough_classification_scaler', 'rb'))
 
 COSWARA_DIR = '/groups/gac50538/Coswara-Data/'
-# join_by = pd.read_csv(COSWARA_DIR + 'combined_data.csv')
 files = glob.glob(COSWARA_DIR+'Extracted_data/*/*/cough-*.wav')
 files.sort()
 
 for file in files:
     try:
         y, sr = librosa.load(file, sr=None)
-        if len(y) / sr > 2.0:
+        # filter out the data which less than 1 second
+        if len(y) / sr > 1.0:
             probab = classify_cough(y, sr, loaded_model, loaded_scaler)
+            # use audio file with probability of cough greater than 0.8
             if probab > 0.8:
-                y_re = librosa.resample(y, sr, 16000)
+                # normalize the audio file
+                y_norm = librosa.util.normalize(y)
+                # resanmple to 16000 Hz
+                y_re = librosa.resample(y_norm, sr, 16000)
+                # save the audio file additional strings `_cd16k`
                 loc = file[:-4] + '_cd16k.wav'
                 wavfile.write(loc, 16000, y_re)
                 print(f"Resampled {file} to {loc}")

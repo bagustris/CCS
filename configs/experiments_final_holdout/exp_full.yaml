@@ -1,5 +1,5 @@
 {
-    "model_name":"panns_resnet", // panns_resnet
+    "model_name":"panns", // panns_resnet
     "seed":42,
     "dataset":{
         "class_balancer_batch": true,  // if true use WeightedRandomSampler for get a balanced batch
@@ -16,7 +16,7 @@
         // evaluation dataset
         "eval_csv":"./csv/devel_dataset.csv", // format path_wav, class
         // test dataset
-        "test_csv": "./csv/test_dataset_ccs.csv", // format path_wav, class
+        "test_csv": "./csv/test_dataset.csv", // format path_wav, class
 
         // noise dataset for data aumentation
         "noise_csv": null,// format path_wav
@@ -29,9 +29,9 @@
         "pretreined_checkpoint": "/home/aad13432ni/github/CCS/models/Cnn14_16k_mAP=0.438.pth", // downlaod: https://zenodo.org/record/3987831/files/Cnn14_16k_mAP%3D0.438.pth?download=1
         "freeze_base": false,
         "mixup": true,
-        "mixup_alpha": 1,
+        "mixup_alpha": 0.9,
         "spec_aug": true,
-        "num_class":1
+        "num_class": 1
     },
     "train_config": {
         "early_stop_epochs": 0, // if 0 disable else if the model does not improve after "early_stop_epochs" epochs, training is stopped
@@ -39,7 +39,7 @@
         "warmup_steps": 500, //default 4000, Noam decay steps to increase the learning rate from 0 to "lr"
         "epochs": 100,
         "learning_rate": 0.001, // Initial learning rate. If Noam decay is active, maximum learning rate.
-        "weight_decay":  1e-05,  // Weight decay rate for optimizer 
+        "weight_decay":  0.01,  // Weight decay rate for optimizer 
         "optimizer":"adam",
         "loss1_weight": 3.0, // 3.37 
         "batch_size": 10,
