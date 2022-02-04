@@ -111,9 +111,9 @@ class AudioProcessor(object):
         wav, sample_rate = torchaudio.load(path, normalize=self.normalize)
         print(f"LOADED WAV: {path}")
         # resample audio for specific samplerate, skip empty file
-        if sample_rate != self.sample_rate and wav.nelement() != 0:
-            print(f"Resampling audio from {path}")
-            resample = torchaudio.transforms.Resample(
-                sample_rate, self.sample_rate)
-            wav = resample(wav)
+        # if sample_rate != self.sample_rate and wav.nelement() != 0:
+        #     print(f"Resampling audio from {path}")
+        #     resample = torchaudio.transforms.Resample(
+        #         sample_rate, self.sample_rate)
+        #     wav = resample(wav)
         return wav

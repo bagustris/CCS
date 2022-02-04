@@ -9,7 +9,7 @@ import random
 import torch.nn.functional as F
 from torch.nn.utils.rnn import pad_sequence
 import torchaudio
-from scipy import signal
+# from scipy import signal
 # import wavfile
 import glob
 
@@ -23,10 +23,10 @@ class AugmentWAV(object):
         print(noisetypes)
         self.noisetypes = noisetypes
 
-        self.noisesnr   = {'noise':[0,15],'speech':[13,20],'music':[5,15]}
-        self.numnoise   = {'noise':[1,1], 'speech':[3,7],  'music':[1,1] }
-        self.noiselist  = {}
-        augment_files   = glob.glob(os.path.join(musan_path,'*/*/*.wav'));
+        self.noisesnr = {'noise': [0, 15], 'speech': [13, 20], 'music': [5, 15]}
+        self.numnoise = {'noise': [1, 1], 'speech': [3, 7],  'music': [1, 1] }
+        self.noiselist = {}
+        augment_files = glob.glob(os.path.join(musan_path,'*/*/*.wav'));
 
         for file in augment_files:
             if not file.split('/')[-3] in self.noiselist:
@@ -44,7 +44,7 @@ class AugmentWAV(object):
         clean_db = 10 * numpy.log10(numpy.mean(wav ** 2)+1e-4) 
         numnoise = self.numnoise[noisecat]
         noiselist = random.sample(self.noiselist[noisecat], 
-                        random.randint(numnoise[0],numnoise[1]))
+                        random.randint(numnoise[0], numnoise[1]))
 
         final_noise_audio = None
         for noise in noiselist:
@@ -112,14 +112,17 @@ class Dataset(Dataset):
             for idx in range(len(self.dataset_list)):
                 print(f"Loading file {self.dataset_list[idx][0]}")
                 wav = self.ap.load_wav(os.path.join(self.dataset_list[idx][0]))
+                if wav.nelement() == 0 or np.array(wav[0]).max() == 0:
+                    continue
                 # calculate time step dim using hop length
                 seq_len = int((wav.shape[1]/c.audio['hop_length'])+1)
                 if seq_len > self.max_seq_len:
                     self.max_seq_len = seq_len
                 if seq_len < min_seq:
                     min_seq = seq_len
-            print("The Max Time dim Lenght is: {} (+- {} seconds)".format(self.max_seq_len, ( self.max_seq_len*self.c.audio['hop_length'])/self.ap.sample_rate))
-            print("The Min Time dim Lenght is: {} (+- {} seconds)".format(min_seq, (min_seq*self.c.audio['hop_length'])/self.ap.sample_rate))
+                    min_file = self.dataset_list[idx][0]
+            print("The Max Time dim Lenght is: {} (+- {} seconds)".format(self.max_seq_len, (self.max_seq_len*self.c.audio['hop_length'])/self.ap.sample_rate))
+            print("The Min Time dim Lenght of file {} is: {} (+- {} seconds)".format(min_file, min_seq, (min_seq*self.c.audio['hop_length'])/self.ap.sample_rate))
 
         elif self.c.dataset['temporal_control'] == 'overlapping' or self.c.dataset['temporal_control'] == 'speech_t' or self.c.dataset['temporal_control'] == 'one_window':
             # set max len for window_len seconds multiply by sample_rate and divide by hop_length
@@ -345,9 +348,11 @@ def own_collate_fn(batch):
     features = []
     targets = []
     for feature, target in batch:
+        # print(f"LEN bath: {len(batch)}")
         features.append(feature)
-        #print(target.shape)
         targets.append(target)
+        print(f"COLLATE TARGET SHAPE:  {target.shape}")
+        print(f"COLLATE FEATURE SHAPE: {feature.shape}")
     # if dim is 3, we have a many specs because we use a overlapping
     if len(features[0].shape) == 3: 
         targets = torch.cat(targets, dim=0)

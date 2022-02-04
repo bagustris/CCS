@@ -244,7 +244,7 @@ if __name__ == "__main__":
         "--test_csv",
         type=str,
         # required=True,
-        default='/groups/gac50538/ComParE2021-CSS/lab/metaData_CSS_test.csv',
+        default='csv/test_dataset_ccs.csv',
         help="test csv example: ../ComParE2021-CSS/lab/metaData_CSS",
     )
     parser.add_argument(
@@ -252,7 +252,7 @@ if __name__ == "__main__":
         "--test_root_dir",
         type=str,
         # required=True,
-        default='/groups/gac50538/ComParE2021-CSS/wav/',
+        default='/groups/gac50538/ComParE2021_CCS/wav/',
         help="Test wav dir example: ../SPIRA_Dataset_V1/",
     )
     parser.add_argument(
@@ -315,7 +315,7 @@ if __name__ == "__main__":
     print("Insert noise ?", c.data_aumentation["insert_noise"])
 
     c.dataset["test_csv"] = args.test_csv
-    c.dataset["test_data_root_path"] = args.test_root_dir
+    # c.dataset["test_data_root_path"] = args.test_root_dir
 
     c.test_config["batch_size"] = args.batch_size
     c.test_config["num_workers"] = args.num_workers

@@ -14,8 +14,12 @@ if __name__ == "__main__":
             full_path = os.path.join(args.path, f)
             _, ext = os.path.splitext(f)
             if not '.wav' in f:
-                wav_name = re.sub(r'\s+', '-',full_path.replace(ext,'.wav').replace(' ',''))
-                print(full_path,wav_name)
+                wav_name = re.sub(
+                    r'\s+', 
+                    '-', 
+                    full_path.replace(ext, '.wav').replace(' ', '')
+                )
+                print(full_path, wav_name)
                 os.system('ffmpeg -y -i "'+full_path+'" "'+wav_name+'"')
                 full_path = wav_name
             else:
