@@ -87,7 +87,7 @@ def test(
 
                     target = torch.stack(new_target, dim=0)
                     output = torch.stack(new_output, dim=0)
-                    print(target, targets_org)
+                    # print(target, targets_org)
                     if cuda:
                         output = output.cuda()
                         target = target.cuda()
@@ -167,28 +167,29 @@ def test(
 
         mean_acc = acc / len(testloader.dataset)
         mean_loss = loss / len(testloader.dataset)
-    print(
-        "Test\n ",
-        "Acurracy: ",
-        mean_acc,
-        "Acurracy Control: ",
-        acc_control,
-        "Acurracy Patient: ",
-        acc_patient,
-        "Acurracy Balanced",
-        acc_balanced,
-    )
-    print(
-        "Loss:",
-        mean_loss,
-        "Loss Control:",
-        loss_control,
-        "Loss Patient:",
-        loss_patient,
-        "Loss balanced: ",
-        loss_balanced,
-    )
-    print("F1:", f1, "UAR:", uar)
+    # print(
+    #     "Test\n ",
+    #     "Acurracy: ",
+    #     mean_acc,
+    #     "Acurracy Control: ",
+    #     acc_control,
+    #     "Acurracy Patient: ",
+    #     acc_patient,
+    #     "Acurracy Balanced",
+    #     acc_balanced,
+    # )
+    # print(
+    #     "Loss:",
+    #     mean_loss,
+    #     "Loss Control:",
+    #     loss_control,
+    #     "Loss Patient:",
+    #     loss_patient,
+    #     "Loss balanced: ",
+    #     loss_balanced,
+    # )
+    # print("F1:", f1, "UAR:", uar)
+    print("UAR:", uar)
     return mean_acc
 
 
@@ -312,7 +313,7 @@ if __name__ == "__main__":
     c.data_aumentation["num_noise_control"] = args.num_noise_control
     c.data_aumentation["num_noise_patient"] = args.num_noise_patient
 
-    print("Insert noise ?", c.data_aumentation["insert_noise"])
+    # print("Insert noise ?", c.data_aumentation["insert_noise"])
 
     c.dataset["test_csv"] = args.test_csv
     # c.dataset["test_data_root_path"] = args.test_root_dir

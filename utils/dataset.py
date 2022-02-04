@@ -20,7 +20,7 @@ class AugmentWAV(object):
     '''Credits: https://github.com/clovaai/voxceleb_trainer/blob/3bfd557fab5a3e6cd59d717f5029b3a20d22a281/DatasetLoader.py#L55'''
     def __init__(self, musan_path, noisetypes=['noise', 'speech', 'music']):
 
-        print(noisetypes)
+        # print(noisetypes)
         self.noisetypes = noisetypes
 
         self.noisesnr = {'noise': [0, 15], 'speech': [13, 20], 'music': [5, 15]}
@@ -110,7 +110,7 @@ class Dataset(Dataset):
             self.max_seq_len = 0
             min_seq = float('inf')
             for idx in range(len(self.dataset_list)):
-                print(f"Loading file {self.dataset_list[idx][0]}")
+                # print(f"Loading file {self.dataset_list[idx][0]}")
                 wav = self.ap.load_wav(os.path.join(self.dataset_list[idx][0]))
                 if wav.nelement() == 0 or np.array(wav[0]).max() == 0:
                     continue
@@ -157,7 +157,7 @@ class Dataset(Dataset):
         wav = self.ap.load_wav(wavfile_name)
         #print("FILE:", os.path.join(self.dataset_root, self.dataset_list[idx][0]), wav.shape)
         if wav.nelement() == 0:
-            print(f"File {wavfile_name} is empty, skipping")
+            # print(f"File {wavfile_name} is empty, skipping")
             return None
         class_name = self.dataset_list[idx][1]
         # print('class before transform', class_name)
@@ -294,10 +294,11 @@ class Dataset(Dataset):
     def __len__(self):
         return len(self.dataset_list)
 
+
 def train_dataloader(c, ap, class_balancer_batch=False):
     dataset = Dataset(c, ap, train=True)
     if class_balancer_batch:
-        shuffle=False
+        shuffle = False
         print("Using Class Batch Balancer")
         classes_list = [cl[1] for cl in dataset.dataset_list]
 
@@ -317,32 +318,37 @@ def train_dataloader(c, ap, class_balancer_batch=False):
         # create sampler
         sampler = torch.utils.data.sampler.WeightedRandomSampler(class_dataset_samples_weight, len(class_dataset_samples_weight), replacement=True)
     else: 
-         sampler=None
-         shuffle=True
+        sampler = None
+        shuffle = True
     return DataLoader(dataset=dataset,
-                          batch_size=c.train_config['batch_size'],
-                          shuffle=shuffle,
-                          num_workers=c.train_config['num_workers'],
-                          collate_fn=own_collate_fn,
-                          pin_memory=True,
-                          drop_last=True,
-                          sampler=sampler)
+                      batch_size=c.train_config['batch_size'],
+                      shuffle=shuffle,
+                      num_workers=c.train_config['num_workers'],
+                      collate_fn=own_collate_fn,
+                      pin_memory=True,
+                      drop_last=True,
+                      sampler=sampler)
+
 
 def eval_dataloader(c, ap, max_seq_len=None):
-    return DataLoader(dataset=Dataset(c, ap, train=False, max_seq_len=max_seq_len),
-                          collate_fn=val_collate_fn, batch_size=c.test_config['batch_size'], 
-                          shuffle=False, num_workers=c.test_config['num_workers'])
+    return DataLoader(
+        dataset=Dataset(c, ap, train=False, max_seq_len=max_seq_len),
+        collate_fn=val_collate_fn, batch_size=c.test_config['batch_size'], 
+        shuffle=False, num_workers=c.test_config['num_workers'])
 
 
 def test_dataloader(c, ap, max_seq_len=None, insert_noise=False, num_additive_noise=0, num_specaug=0):
-    return DataLoader(dataset=Dataset(c, ap, train=False, test=True, 
-        max_seq_len=max_seq_len, test_insert_noise=insert_noise, 
-        num_test_additive_noise=num_additive_noise, 
+    return DataLoader(
+        dataset=Dataset(c, ap, train=False, test=True,
+        max_seq_len=max_seq_len, test_insert_noise=insert_noise,
+        num_test_additive_noise=num_additive_noise,
         num_test_specaug=num_specaug),
-        collate_fn=teste_collate_fn, 
+        collate_fn=teste_collate_fn,
         batch_size=c.test_config['batch_size'], 
         shuffle=False, 
-        num_workers=c.test_config['num_workers'])
+        num_workers=c.test_config['num_workers']
+    )
+
 
 def own_collate_fn(batch):
     features = []
@@ -351,14 +357,15 @@ def own_collate_fn(batch):
         # print(f"LEN bath: {len(batch)}")
         features.append(feature)
         targets.append(target)
-        print(f"COLLATE TARGET SHAPE:  {target.shape}")
-        print(f"COLLATE FEATURE SHAPE: {feature.shape}")
+        # print(f"COLLATE TARGET SHAPE:  {target.shape}")
+        # print(f"COLLATE FEATURE SHAPE: {feature.shape}")
     # if dim is 3, we have a many specs because we use a overlapping
     if len(features[0].shape) == 3: 
         targets = torch.cat(targets, dim=0)
         features = torch.cat(features, dim=0)
     elif len(features[0].shape) == 4: # if dim = 4 is speech transformer mode
-        features = pad_sequence(features, batch_first=True, padding_value=0).squeeze(2)
+        features = pad_sequence(
+            features, batch_first=True, padding_value=0).squeeze(2)
         targets = torch.cat(targets, dim=0)
     else:    
         # padding with zeros timestamp dim

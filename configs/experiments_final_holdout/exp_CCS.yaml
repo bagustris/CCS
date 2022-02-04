@@ -2,7 +2,7 @@
     "model_name":"panns", // panns_resnet
     "seed":42,
     "dataset":{
-        "class_balancer_batch": true,  // if true use WeightedRandomSampler for get a balanced batch
+        "class_balancer_batch": true,  // if true use WeightedRandomSampler to get a balanced batch
         // use the overlapping technique, in which the window was shifted "step" second each time and an instance was extracted during the total audio duration
         // "split_wav_using_overlapping": false, // if true use the overlapping technique, in which the window was shifted "step" second each time and an instance was extracted during the total audio duration
         "window_len": 3, // windows len in seconds for overlapping technique
@@ -37,7 +37,7 @@
         "early_stop_epochs": 0, // if 0 disable else if the model does not improve after "early_stop_epochs" epochs, training is stopped
         "lr_decay": true, // activate/desactivate Noam Learning Rate Decay Scheme    
         "warmup_steps": 500, //default 4000, Noam decay steps to increase the learning rate from 0 to "lr"
-        "epochs": 100,
+        "epochs": 80,
         "learning_rate": 0.001, // Initial learning rate. If Noam decay is active, maximum learning rate.
         "weight_decay":  0.01,  // Weight decay rate for optimizer 
         "optimizer":"adamw",

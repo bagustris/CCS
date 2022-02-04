@@ -168,6 +168,14 @@ def train(
 
     model = return_model(c, model_params)
 
+    # TODO: add n_feature to model
+    # if c.audio['feature'] == 'melspectrogram':
+    #     N_FEATURES = c.train_config['num_mels']
+    # elif c.audio['feature'] == 'mfcc':
+    #     N_FEATURES = c.train_config['num_mfcc']
+    # elif c.audoi['feature'] == 'spectrogram':
+    #     N_FEATURES = c.train_config['num_freq']
+
     if c.train_config["optimizer"] == "adam":
         optimizer = torch.optim.Adam(
             model.parameters(),

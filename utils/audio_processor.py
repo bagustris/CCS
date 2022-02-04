@@ -97,7 +97,7 @@ class AudioProcessor(object):
             feature = torch.from_numpy(feature).float()
         else:
             feature = audio_class(y)
-        print(f"FEATURE SHAPE: {feature.shape})")
+        # print(f"FEATURE SHAPE: {feature.shape})")
         return feature
 
     def get_feature_from_audio_path(self, audio_path):
@@ -109,7 +109,7 @@ class AudioProcessor(object):
     def load_wav(self, path):
         # load audio path and normalize to [-1, 1]
         wav, sample_rate = torchaudio.load(path, normalize=self.normalize)
-        print(f"LOADED WAV: {path}")
+        # print(f"LOADED WAV: {path}")
         # resample audio for specific samplerate, skip empty file
         # if sample_rate != self.sample_rate and wav.nelement() != 0:
         #     print(f"Resampling audio from {path}")
