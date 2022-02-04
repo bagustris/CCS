@@ -170,6 +170,15 @@ def load_config(config_path):
     config.update(data)
     return config
 
+def load_config_ckpt(config_path):
+    config = AttrDict()
+    with open(config_path, "r") as f:
+        input_str = f.read()
+    input_str = re.sub(r"\\\n", "", input_str)
+    input_str = re.sub(r"//.*\n", "\n", input_str)
+    data = json.loads(input_str)
+    config.update(data)
+    return config
 
 def load_config_from_str(input_str):
     config = AttrDict()
@@ -229,7 +238,7 @@ class Mish(nn.Module):
 
 def set_init_dict(model_dict, checkpoint, c=None):
     """
-    This Function is adpted from: https://github.com/mozilla/TTS
+    This Function is adapted from: https://github.com/mozilla/TTS
     Credits: Eren Gölge (@erogol)
     """
     # Partial initialization: if there is a mismatch with new and old layer, it is skipped.

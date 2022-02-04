@@ -17,5 +17,5 @@ def return_model(c, model_params=False):
     elif(model_name == 'panns_mobile'):
         model = Transfer_MobileNetV1(c)
     else:
-        raise Exception(" The model '"+model_name+"' is not suported")
+        raise Exception("Model '"+model_name+"' is not suported")
     return model

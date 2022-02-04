@@ -5,21 +5,17 @@ import torch.nn.functional as F
 import torchaudio
 
 from utils.panns import ConvBlock, init_bn, init_layer
-
 from utils.panns import _ResNet, _ResnetBasicBlock
-
 from utils.generic_utils import SpecAugmentation, do_mixup, set_init_dict
-
-# N_FEATURES = 1024
-N_FEATURES = 64
 
 
 class Cnn14(nn.Module):
-    def __init__(self, classes_num, spec_aug=True):
+    def __init__(self, classes_num, n_features, spec_aug=True):
 
         super(Cnn14, self).__init__()
         top_db = None
         self.spec_aug = spec_aug
+        N_FEATURES = n_features
         # torchaudio generate mel spectogram without logmel so we need aplied log mel because panns is trained wit this
         self.amplitude_to_DB = torchaudio.transforms.AmplitudeToDB("power", 
             top_db)
@@ -104,8 +100,17 @@ class Transfer_Cnn14(nn.Module):
 
         classes_num = c.model["num_class"]
         freeze_base = c.model["freeze_base"]
+
+        if c.audio['feature'] == 'melspectrogram':
+            n_features = c.audio['num_mels']
+        elif c.audio['feature'] == 'mfcc':
+            n_features = c.audio['num_mfcc']
+        elif c.audoi['feature'] == 'spectrogram':
+            n_features = c.audio['num_freq']
+
         spec_aug = True if "spec_aug" not in c.model.keys() else c.model["spec_aug"]
-        self.base = Cnn14(audioset_classes_num, spec_aug)
+
+        self.base = Cnn14(audioset_classes_num, n_features, spec_aug)
 
         # Transfer to another task layer
         self.fc_transfer = nn.Linear(2048, classes_num, bias=True)
@@ -150,6 +155,7 @@ class ResNet38(nn.Module):
         super(ResNet38, self).__init__()
         top_db = None
         self.spec_aug = spec_aug
+        # N_FEATURES = n_features
         # torchaudio generate mel spectogram without logmel 
         # so we **may** need to apply log mel because panns is trained with this
         self.amplitude_to_DB = torchaudio.transforms.AmplitudeToDB("power",
@@ -283,6 +289,7 @@ class MobileNetV1(nn.Module):
 
         top_db = None
         self.spec_aug = spec_aug
+        # N_FEATURES = n_features
         # torchaudio generate mel spectogram without logmel so we need aplied log mel because panns is trained wit this
         # if self.features == "melspectrogram"
         self.amplitude_to_DB = torchaudio.transforms.AmplitudeToDB("power", top_db)
