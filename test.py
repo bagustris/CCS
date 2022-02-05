@@ -42,7 +42,7 @@ np.random.seed(42)
 
 
 def test(
-    criterion, ap, model, c, testloader, step, cuda, confusion_matrix=True, 
+    criterion, ap, model, c, testloader, step, cuda, confusion_matrix=True,
     debug=False
 ):
     losses = []
@@ -240,12 +240,12 @@ if __name__ == "__main__":
     # python test.py --test_csv ../SPIRA_Dataset_V1/metadata_test.csv -r ../SPIRA_Dataset_V1/ --checkpoint_path ../checkpoints/spiraconv-trained-with-SPIRA_Dataset_V1/spiraconv/checkpoint_1068.pt --config_path ../checkpoints/spiraconv-trained-with-SPIRA_Dataset_V1/spiraconv/config.json  --batch_size 5 --num_workers 2 --no_insert_noise True
 
     parser = argparse.ArgumentParser()
-    parser.add_argument( 
+    parser.add_argument(
         "-t",
         "--test_csv",
         type=str,
         # required=True,
-        default='csv/test_dataset_ccs.csv',
+        default='csv/test_dataset.csv',
         help="test csv example: ../ComParE2021-CSS/lab/metaData_CSS",
     )
     parser.add_argument(
