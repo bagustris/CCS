@@ -1,0 +1,82 @@
+{
+    "model_name":"panns", // panns_resnet
+    "seed":42,
+    "dataset":{
+        "class_balancer_batch": true,  
+        // "split_wav_using_overlapping": false, 
+        "window_len": 3, // windows len in seconds for overlapping technique
+        "step": 1, // step len in seconds for overlapping technique
+        // "padding_with_max_lenght": true,
+        "temporal_control": "padding", // overlapping, padding, avgpool
+        "max_seq_len": null,
+
+        // train, eval, test dataset. format: path_wav, class
+        "train_csv": "./csv/train_dataset_pos.csv", 
+        "eval_csv":"./csv/devel_dataset_pos.csv", 
+        "test_csv": "./csv/test_dataset.csv", 
+
+        // noise dataset for data aumentation
+        "noise_csv": null,// format path_wav
+        "control_class": 0, // negative
+        "patient_class": 1 // positive
+    },
+    "model":{
+        "pretreined_checkpoint": "/home/aad13432ni/github/CCS/models/Cnn14_16k_mAP=0.438.pth", 
+        "freeze_base": false,
+        "mixup": true,
+        "mixup_alpha": 0.9,
+        "spec_aug": true,
+        "num_class": 1
+    },
+    "train_config": {
+        "early_stop_epochs": 0, 
+        "lr_decay": true, 
+        "warmup_steps": 500, 
+        "epochs": 80, // 100
+        "learning_rate": 0.001, 
+        "weight_decay":  0.01,  
+        "optimizer":"adamw",
+        "loss1_weight": 3.0, // 3.37 
+        "batch_size": 16,
+        "seed": 42,
+        "num_workers": 10,
+        "logs_path": "/home/aad13432ni/github/CCS/logs/pos/",
+        "reinit_layers": null,
+        "summary_interval": 10,
+        "checkpoint_interval": 500
+    },
+    "data_aumentation":{
+        "noisetypes":["noise"],
+        "musan_path": "/groups/gac50538/musan/", 
+        "insert_noise": true, 
+        "num_noise_control": 4, 
+        "num_noise_patient": 3,
+        "noise_max_amp": 0.19233719,
+        "noise_min_amp": 0.033474047
+    },
+    "test_config": {
+        "batch_size": 16, 
+        "num_workers": 10 
+    },
+    "audio": {
+        "feature": "melspectrogram", // spectrogram, melspectrogram, mfcc
+        "sample_rate": 16000,
+        "scaled": false,
+        "normalize": true, 
+
+        // mel spectorgram paramers
+        "num_mels": 64, 
+        "mel_fmin": 0, 
+        "mel_fmax": null, // null
+
+        // mfcc paramers
+        "num_mfcc": 40, 
+        "log_mels": false, 
+
+        // general config
+        "n_fft": 1024,
+        "num_freq": 513, 
+        "hop_length": 320,
+        "win_length": 1024
+    }
+}

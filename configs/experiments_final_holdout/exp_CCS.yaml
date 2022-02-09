@@ -12,11 +12,11 @@
         "max_seq_len": null, // the data loader set automatically this value and save in train_config['logs_path']/config.json. it is max time dimension value in your train dataset. For convert this value to seconds use: value*hop_length/sample_rate
 
         // train dataset
-        "train_csv": "/home/aad13432ni/github/CCS/csv/train_dataset_ccs.csv", // format path_wav, class
+        "train_csv": "./csv/train_dataset_ccs.csv", 
         // evaluation dataset
-        "eval_csv":"./csv/dev_dataset_ccs.csv", // format path_wav, class
+        "eval_csv":"./csv/dev_dataset_ccs.csv", 
         // test dataset
-        "test_csv": "./csv/test_dataset_ccs.csv", // format path_wav, class
+        "test_csv": "./csv/test_dataset.csv", 
 
         // noise dataset for data aumentation
         "noise_csv": null,// format path_wav
@@ -37,7 +37,7 @@
         "early_stop_epochs": 0, // if 0 disable else if the model does not improve after "early_stop_epochs" epochs, training is stopped
         "lr_decay": true, // activate/desactivate Noam Learning Rate Decay Scheme    
         "warmup_steps": 500, //default 4000, Noam decay steps to increase the learning rate from 0 to "lr"
-        "epochs": 400,
+        "epochs": 100,
         "learning_rate": 0.001, // Initial learning rate. If Noam decay is active, maximum learning rate.
         "weight_decay":  0.01,  // Weight decay rate for optimizer 
         "optimizer":"adamw",
