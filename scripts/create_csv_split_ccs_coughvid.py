@@ -37,7 +37,7 @@ for index, row in tqdm(df_train.iterrows()):
     temp['ID'] = [row['Uid']]
     temp['STATUS'] = [row['label']]
     fn = row['filename']
-    temp['DIR'] = [os.path.join(compare,fn)]
+    temp['DIR'] = [os.path.join(compare, fn)]
     temp['DataSet'] = ['compare']
     df_list.append(temp)
 
@@ -79,7 +79,7 @@ for index, row in tqdm(df_dev.iterrows()):
 CompData_dev = pd.concat(df_list)
 CompData_dev = CompData_dev.sample(frac=1).reset_index(drop=True)
 
-VidData_dev = VidData.iloc[0:-288]
+VidData_dev = VidData.iloc[-288:]
 
 dev = pd.concat([VidData_dev, CompData_dev])
 # print(dev['covid_status'])
@@ -94,20 +94,20 @@ dev.to_csv('../csv/devel_dataset_CC.csv', index=False,
     columns=['DIR', 'STATUS'], header=['filename', 'label'])
 
 ## Create test data
-df_test = pd.read_csv(
-    '/groups/gac50538/ComParE2021_CCS/lab/metaData_CCS_test.csv')
-df_list = []
-for index, row in tqdm(df_test.iterrows()):
-    temp = pd.DataFrame(columns=['ID','STATUS','DIR','DataSet'])
-    temp['ID'] = [row['Uid']]
-    temp['STATUS'] = [row['label']]
-    fn = row['filename']
-    temp['DIR'] = [os.path.join(compare,fn)]
-    temp['DataSet'] = ['compare']
-    df_list.append(temp)
+# df_test = pd.read_csv(
+#     '/groups/gac50538/ComParE2021_CCS/lab/metaData_CCS_test.csv')
+# df_list = []
+# for index, row in tqdm(df_test.iterrows()):
+#     temp = pd.DataFrame(columns=['ID','STATUS','DIR','DataSet'])
+#     temp['ID'] = [row['Uid']]
+#     temp['STATUS'] = [row['label']]
+#     fn = row['filename']
+#     temp['DIR'] = [os.path.join(compare,fn)]
+#     temp['DataSet'] = ['compare']
+#     df_list.append(temp)
 
-CompData_test = pd.concat(df_list)
-CompData_test = CompData_test.sample(frac=1).reset_index(drop=True)
+# CompData_test = pd.concat(df_list)
+# CompData_test = CompData_test.sample(frac=1).reset_index(drop=True)
 
-CompData_test.to_csv('../csv/test_dataset.csv', index=False,
-    columns=['DIR', 'STATUS'], header=['filename', 'label'])
+# CompData_test.to_csv('../csv/test_dataset.csv', index=False,
+#     columns=['DIR', 'STATUS'], header=['filename', 'label'])
