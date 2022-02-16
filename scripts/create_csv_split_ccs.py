@@ -67,7 +67,11 @@ def create_csv_split_ccs(compare_dir):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(
         description="split CCS into train, dev, test")
-    parser.add_argument('-f', '--folder',
-        type=str, help='Path to coughvid database and metadata_compiled csv')
+    parser.add_argument(
+        '-f', 
+        '--folder',
+        type=str, 
+        help='Path to Compare CCS dataset, e.g. /data/ComParE2021_CCS/'
+    )
     args = parser.parse_args()
     create_csv_split_ccs(args.folder)

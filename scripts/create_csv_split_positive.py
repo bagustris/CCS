@@ -111,7 +111,7 @@ CompData_test['filename'] = compare + '/' + df_test['filename']
 CompData_test['label'] = df_dev['label']
 CompData_test = CompData_test.sample(frac=1).reset_index(drop=True)
 
-CompData_test.to_csv('../csv/test_dataset.csv',
+CompData_test.to_csv('../csv/test_dataset_pos.csv',
                      index=False,
                      columns=['filename', 'label'],
                      header=['filename', 'label'])

@@ -42,10 +42,10 @@
         "weight_decay":  0.01,  // Weight decay rate for optimizer 
         "optimizer": "adamw",
         "loss1_weight": 3.0, // 3.37 
-        "batch_size": 8,
+        "batch_size": 32,
         "seed": 42,
         "num_workers": 10,
-        "logs_path": "/home/aad13432ni/github/CCS/logs_CC/batch8",
+        "logs_path": "/home/aad13432ni/github/CCS/logs_CC/batch32_pos",
         "reinit_layers": null,
         "summary_interval": 10,
         "checkpoint_interval": 500
@@ -61,7 +61,7 @@
         "noise_min_amp": 0.033474047
     },
     "test_config": {
-        "batch_size": 8, // used on evaluation and test
+        "batch_size": 32, // used on evaluation and test
         "num_workers": 10 // used on evaluation and test
     },
     "audio": {

@@ -1,6 +1,5 @@
 {
     "model_name":"panns", // panns_resnet
-    "seed":42,
     "dataset":{
         "class_balancer_batch": true,  // if true use WeightedRandomSampler to get a balanced batch
         // use the overlapping technique, in which the window was shifted "step" second each time and an instance was extracted during the total audio duration
@@ -12,11 +11,11 @@
         "max_seq_len": null, // the data loader set automatically this value and save in train_config['logs_path']/config.json. it is max time dimension value in your train dataset. For convert this value to seconds use: value*hop_length/sample_rate
 
         // train dataset
-        "train_csv": "./csv/train_dataset_ccs.csv", 
+        "train_csv": "./csv/train_dataset_ccs.csv",
         // evaluation dataset
-        "eval_csv":"./csv/dev_dataset_ccs.csv", 
+        "eval_csv":"./csv/dev_dataset_ccs.csv",
         // test dataset
-        "test_csv": "./csv/test_dataset.csv", 
+        "test_csv": "./csv/test_dataset.csv",
 
         // noise dataset for data aumentation
         "noise_csv": null,// format path_wav
@@ -35,26 +34,26 @@
     },
     "train_config": {
         "early_stop_epochs": 0, // if 0 disable else if the model does not improve after "early_stop_epochs" epochs, training is stopped
-        "lr_decay": true, // activate/desactivate Noam Learning Rate Decay Scheme    
+        "lr_decay": true, // activate/desactivate Noam Learning Rate Decay Scheme
         "warmup_steps": 500, //default 4000, Noam decay steps to increase the learning rate from 0 to "lr"
-        "epochs": 100,
+        "epochs": 200,
         "learning_rate": 0.001, // Initial learning rate. If Noam decay is active, maximum learning rate.
-        "weight_decay":  0.01,  // Weight decay rate for optimizer 
+        "weight_decay":  0.01,  // Weight decay rate for optimizer
         "optimizer":"adamw",
-        "loss1_weight": 3.0, // 3.37 
+        "loss1_weight": 3.0, // 3.37
         "batch_size": 32,
         "seed": 42,
-        "num_workers": 20,
-        "logs_path": "/home/aad13432ni/github/CCS/logs_CCS/batch32",
+        "num_workers": 10,
+        "logs_path": "/home/aad13432ni/github/CCS/logs_CCS/batch32_e200",
         "reinit_layers": null,
         "summary_interval": 10,
         "checkpoint_interval": 500
     },
     "data_aumentation":{
         "noisetypes":["noise"],
-        "musan_path": "/groups/gac50538/musan/", 
+        "musan_path": "/groups/gac50538/musan/",
         "insert_noise": true, // disable/enable noise insertion
-        "num_noise_control": 4, // number of diferents noise samples applied in control files 
+        "num_noise_control": 4, // number of diferents noise samples applied in control files
         "num_noise_patient": 3, // number of diferents noise samples applied in control files ! we recomend num_noise_control - 1
         // You need set this values, its the maximum and minimum values for noise patients intervals.  You need to cut out the noise in several patient files and calculate the maximum maximum amplitude and the minimum maximum amplitude. An example script to get these values is available at: get_max_amp_using_noise_samples.py
         "noise_max_amp": 0.19233719,
@@ -62,14 +61,14 @@
     },
     "test_config": {
         "batch_size": 32, // used on evaluation and test
-        "num_workers": 20 // used on evaluation and test
+        "num_workers": 10 // used on evaluation and test
     },
     "audio": {
         "feature": "melspectrogram", // spectrogram or melspectrogram or mfcc
         // wave load paramers
         "sample_rate": 16000,
         "scaled": false,
-        "normalize": true, // if true, then output is divided by 1 << 31 (assumes signed 32-bit audio), and normalizes to [-1, 1]. If number, then output is divided by that number If callable, then the output is passed as a parameter to the given function, then the output is divided by the result. 
+        "normalize": true, // if true, then output is divided by 1 << 31 (assumes signed 32-bit audio), and normalizes to [-1, 1]. If number, then output is divided by that number If callable, then the output is passed as a parameter to the given function, then the output is divided by the result.
 
         // mel spectorgram paramers
         "num_mels": 64, // number of mels coefficients
@@ -77,7 +76,7 @@
         "mel_fmax": null, // maximum freq level for mel-spec. Tune for dataset!!  good value 8000.0
 
         // mfcc paramers
-        "num_mfcc": 40, // Number of mfc coefficients to retain 
+        "num_mfcc": 40, // Number of mfc coefficients to retain
         "log_mels": false, //  whether to use log-mel spectrograms instead of db-scaled.
 
         // general config
