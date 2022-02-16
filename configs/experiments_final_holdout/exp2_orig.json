@@ -39,7 +39,7 @@
         "early_stop_epochs": 0, // if 0 disable else if the model does not improve after "early_stop_epochs" epochs, training is stopped
         "lr_decay": true, // activate/desactivate Noam Learning Rate Decay Scheme    
         "warmup_steps": 500, //default 4000, Noam decay steps to increase the learning rate from 0 to "lr"
-        "epochs": 100,
+        "epochs": 500,
         "learning_rate": 0.001, // Initial learning rate. If Noam decay is active, maximum learning rate.
         "weight_decay": 0.01,  // Weight decay rate for optimizer 
         "optimizer":"adamw",
@@ -47,7 +47,7 @@
         "batch_size": 32,
         "seed": 42,
         "num_workers": 14,
-        "logs_path": "logs_CCS/orig_b32",
+        "logs_path": "logs_CCS/orig_b32_n",
         "reinit_layers": null,
         "summary_interval": 10,
         "checkpoint_interval": 500
@@ -55,7 +55,7 @@
     "data_aumentation":{
         "noisetypes":["noise"],
         "musan_path": "/groups/gac50538/musan/", 
-        "insert_noise": false, // disable/enable noise insertion
+        "insert_noise": true, // disable/enable noise insertion
         "num_noise_control": 4, // number of diferents noise samples applied in control files 
         "num_noise_patient": 3, // number of diferents noise samples applied in control files ! we recomend num_noise_control - 1
         // You need set this values, its the maximum and minimum values for noise patients intervals.  You need to cut out the noise in several patient files and calculate the maximum maximum amplitude and the minimum maximum amplitude. An example script to get these values is available at: get_max_amp_using_noise_samples.py
