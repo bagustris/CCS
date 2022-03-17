@@ -4,7 +4,6 @@ import torch
 import torch.nn as nn
 import traceback
 
-import time
 import numpy as np
 
 import argparse
