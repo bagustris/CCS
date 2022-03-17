@@ -4,6 +4,8 @@
 *.bak
 *.pt
 *.ckpt
+*.old
+*.out.*
 
 csv/*
 logs/*
