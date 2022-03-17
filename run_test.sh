@@ -1,5 +1,6 @@
 #!/bin/bash
 # usage : ./run_test.sh logs_path/model_name (see config file)
+# example : ./run_test.sh logs_CCS/batch32/panns
 
 # DIR=logs/panns
 

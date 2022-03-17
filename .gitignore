@@ -2,6 +2,9 @@
 *.pth
 *.pyc
 *.bak
+*.pt
+*.ckpt
+
 csv/*
 logs/*
 

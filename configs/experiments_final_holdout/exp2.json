@@ -48,7 +48,7 @@
         "batch_size": 16,
         "seed": 42,
         "num_workers": 14,
-        "logs_path": "./logs/bak",
+        "logs_path": "./logs/baseline",
         "reinit_layers": null,
         "summary_interval": 10,
         "checkpoint_interval": 500

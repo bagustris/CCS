@@ -26,7 +26,7 @@
         "patient_class": 1 // positive
     },
     "model":{
-        "pretreined_checkpoint": "/home/aad13432ni/github/CCS/models/Cnn14_16k_mAP=0.438.pth", // downlaod: https://zenodo.org/record/3987831/files/Cnn14_16k_mAP%3D0.438.pth?download=1
+        "pretreined_checkpoint": "/home/aad13432ni/github/CCS/models/Cnn14_16k_mAP=0.438.pth", // download: https://zenodo.org/record/3987831/files/Cnn14_16k_mAP%3D0.438.pth?download=1
         "freeze_base": false,
         "mixup": true,
         "mixup_alpha": 0.9,
@@ -53,7 +53,7 @@
     "data_aumentation":{
         "noisetypes":["noise"],
         "musan_path": "/groups/gac50538/musan/", 
-        "insert_noise": true, // disable/enable noise insertion
+        "insert_noise": false, // disable/enable noise insertion
         "num_noise_control": 4, // number of diferents noise samples applied in control files 
         "num_noise_patient": 3, // number of diferents noise samples applied in control files ! we recomend num_noise_control - 1
         // You need set this values, its the maximum and minimum values for noise patients intervals.  You need to cut out the noise in several patient files and calculate the maximum maximum amplitude and the minimum maximum amplitude. An example script to get these values is available at: get_max_amp_using_noise_samples.py
