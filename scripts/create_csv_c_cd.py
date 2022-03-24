@@ -47,11 +47,11 @@ def main(CCS_DIR):
     df_dev = pd.concat(dev)
     df_test = pd.concat(test)
 
-    df_train.to_csv('../csv/train_dataset_ccs_cd.csv', index=False, 
+    df_train.to_csv('../csv/train_c_cd.csv', index=False, 
                     header=['filename', 'label'])
-    df_dev.to_csv('../csv/dev_dataset_ccs_cd.csv', index=False,
+    df_dev.to_csv('../csv/dev_c_cd.csv', index=False,
                   header=['filename', 'label'])
-    df_test.to_csv('../csv/test_dataset_ccs_cd.csv', index=False,
+    df_test.to_csv('../csv/test_c_cd.csv', index=False,
                    header=['filename', 'label'])
 
 

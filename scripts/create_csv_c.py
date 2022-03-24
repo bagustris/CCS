@@ -25,7 +25,7 @@ def create_csv_split_ccs(compare_dir):
     CompData_train = pd.concat(df_list)
     train = CompData_train.sample(frac=1).reset_index(drop=True)
 
-    train.to_csv('../csv/train_dataset_ccs.csv', index=False, 
+    train.to_csv('../csv/train_c.csv', index=False, 
         columns=['DIR', 'STATUS'], header=['filename', 'label'])
 
     ## Create validation data
@@ -43,7 +43,7 @@ def create_csv_split_ccs(compare_dir):
 
     CompData_dev = pd.concat(df_list)
     dev = CompData_dev.sample(frac=1).reset_index(drop=True)
-    dev.to_csv('../csv/dev_dataset_ccs.csv', index=False, 
+    dev.to_csv('../csv/dev_c.csv', index=False, 
         columns=['DIR', 'STATUS'], header=['filename', 'label'])
 
     # create test data
@@ -61,7 +61,7 @@ def create_csv_split_ccs(compare_dir):
 
     CompData_test = pd.concat(df_list)
     test = CompData_test.sample(frac=1).reset_index(drop=True)
-    test.to_csv('../csv/test_dataset_ccs.csv', index=False,
+    test.to_csv('../csv/test_c.csv', index=False,
         columns=['DIR', 'STATUS'], header=['filename', 'label'])
 
 if __name__ == "__main__":
