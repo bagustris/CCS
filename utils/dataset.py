@@ -112,8 +112,8 @@ class Dataset(Dataset):
             for idx in range(len(self.dataset_list)):
                 # print(f"Loading file {self.dataset_list[idx][0]}")
                 wav = self.ap.load_wav(os.path.join(self.dataset_list[idx][0]))
-                if wav.nelement() == 0 or np.array(wav[0]).max() == 0:
-                    continue
+                # if wav.nelement() == 0 or np.array(wav[0]).max() == 0:
+                #     continue
                 # calculate time step dim using hop length
                 seq_len = int((wav.shape[1]/c.audio['hop_length'])+1)
                 if seq_len > self.max_seq_len:
@@ -156,9 +156,9 @@ class Dataset(Dataset):
         wavfile_name = self.dataset_list[idx][0]
         wav = self.ap.load_wav(wavfile_name)
         #print("FILE:", os.path.join(self.dataset_root, self.dataset_list[idx][0]), wav.shape)
-        if wav.nelement() == 0:
-            # print(f"File {wavfile_name} is empty, skipping")
-            return None
+        # if wav.nelement() == 0:
+        #     # print(f"File {wavfile_name} is empty, skipping")
+        #     return None
         class_name = self.dataset_list[idx][1]
         # print('class before transform', class_name)
         if str(class_name) == 'positive':

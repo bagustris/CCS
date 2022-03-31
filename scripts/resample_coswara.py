@@ -30,7 +30,8 @@ for file in files:
                 # normalize the audio file
                 y_norm = librosa.util.normalize(y)
                 # resample to 16000 Hz
-                y_re = librosa.resample(y_norm, sr, 16000)
+                if sr != 16000:
+                    y_re = librosa.resample(y_norm, orig_sr=sr, target_sr=16000)
                 # save the audio file additional strings `_cd16k`
                 loc = file[:-4] + '_cd16k.wav'
                 wavfile.write(loc, 16000, y_re)
