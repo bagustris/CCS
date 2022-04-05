@@ -245,17 +245,17 @@ if __name__ == "__main__":
         "--test_csv",
         type=str,
         # required=True,
-        default='csv/test_dataset.csv',
+        default='csv/test_c.csv',
         help="test csv example: ../ComParE2021-CSS/lab/metaData_CSS",
     )
-    parser.add_argument(
-        "-r",
-        "--test_root_dir",
-        type=str,
-        # required=True,
-        default='/groups/gac50538/ComParE2021_CCS/wav/',
-        help="Test wav dir example: ../SPIRA_Dataset_V1/",
-    )
+    # parser.add_argument(
+    #     "-r",
+    #     "--test_root_dir",
+    #     type=str,
+    #     # required=True,
+    #     default='/groups/gac50538/ComParE2021_CCS/wav/',
+    #     help="Test wav dir example: ../SPIRA_Dataset_V1/",
+    # )
     parser.add_argument(
         "-c",
         "--config_path",

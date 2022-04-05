@@ -1,6 +1,6 @@
 import torch
 import torchaudio
-from transformers import AutoFeatureExtractor, WavLMModel
+# from transformers import AutoFeatureExtractor, WavLMModel
 
 # import s3prl.hub as hub
 from sklearn.preprocessing import StandardScaler

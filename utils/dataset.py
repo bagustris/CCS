@@ -54,7 +54,7 @@ class AugmentWAV(object):
             if noise_wav_len <= wav_len:
                 continue
                 
-            noise_start_slice = random.randint(0,noise_wav_len-(wav_len+1))
+            noise_start_slice = random.randint(0, noise_wav_len-(wav_len+1))
             noise_wav = noise_wav[noise_start_slice:noise_start_slice+wav_len]
 
             noise_snr = random.uniform(self.noisesnr[noisecat][0],self.noisesnr[noisecat][1])
@@ -155,7 +155,7 @@ class Dataset(Dataset):
     def __getitem__(self, idx):
         wavfile_name = self.dataset_list[idx][0]
         wav = self.ap.load_wav(wavfile_name)
-        #print("FILE:", os.path.join(self.dataset_root, self.dataset_list[idx][0]), wav.shape)
+        print("FILE:", os.path.join(self.dataset_list[idx][0]), wav.shape)
         # if wav.nelement() == 0:
         #     # print(f"File {wavfile_name} is empty, skipping")
         #     return None
@@ -167,7 +167,7 @@ class Dataset(Dataset):
             class_name = self.control_class
 
         # print('class after transform',class_name)
-        # its assume that noise file is biggest than wav file !!
+        # it assumes that noise file is biggest than wav file !!
         # torchaudio.save('wav.wav', wav, self.ap.sample_rate)   
         if self.c.data_aumentation['insert_noise'] and self.train:
             wav = self.augment_wav.additive_noise(self.ap, wav)
@@ -202,8 +202,8 @@ class Dataset(Dataset):
                 # append zeros before features
                 feature = torch.cat([feature, zeros], 1)
                 target = torch.FloatTensor([class_name])
-                #print("ERROR: Some sample in your dataset is less than %d seconds! Change the size of the overleapping window"%self.c.dataset['window_len'])
-                #raise RuntimeError("ERROR: Some sample in your dataset is less than {} seconds! Change the size of the overleapping window (CONFIG.dataset['window_len'])".format(self.c.dataset['window_len']))
+                print("ERROR: Some sample in your dataset is less than %d seconds! Change the size of the overleapping window"%self.c.dataset['window_len'])
+                raise RuntimeError("ERROR: Some sample in your dataset is less than {} seconds! Change the size of the overleapping window (CONFIG.dataset['window_len'])".format(self.c.dataset['window_len']))
             else:
                 feature = torch.cat(features, dim=0)
                 target = torch.cat(targets, dim=0)
@@ -220,16 +220,17 @@ class Dataset(Dataset):
             feature = self.ap.get_feature_from_audio(wav[:,
                 idx:idx+step]).transpose(1, 2)
             target = torch.FloatTensor([class_name])
-        else:
+        else: #for padding and avgpoling
             # feature shape (Batch_size, n_features, timestamp)
             feature = self.ap.get_feature_from_audio(wav)
             # transpose for (Batch_size, timestamp, n_features)
+            # print(f"feature shape: {feature.shape}")
             feature = feature.transpose(1, 2)
             # remove batch dim = (timestamp, n_features)
             feature = feature.reshape(feature.shape[1:])
             if self.c.dataset['temporal_control'] == 'padding':
                 # padding for max sequence 
-                zeros = torch.zeros(self.max_seq_len - feature.size(0),
+                zeros = torch.zeros(self.max_seq_len + 200 - feature.size(0),
                                     feature.size(1))
                 # append zeros before features
                 feature = torch.cat([feature, zeros], 0)
@@ -346,7 +347,8 @@ def test_dataloader(c, ap, max_seq_len=None, insert_noise=False, num_additive_no
         collate_fn=teste_collate_fn,
         batch_size=c.test_config['batch_size'], 
         shuffle=False, 
-        num_workers=c.test_config['num_workers']
+        num_workers=c.test_config['num_workers'],
+        drop_last=True
     )
 
 
