@@ -48,9 +48,9 @@ class AudioProcessor(object):
         self.win_length = win_length
 
         valid_features = ["spectrogram", "melspectrogram", "mfcc", "wavlm"]
-        if self.feature == "wavlm":
+        # if self.feature == "wavlm":
             # self.processor = AutoFeatureExtractor.from_pretrained('microsoft/wavlm-large')
-            self.model = WavLMModel.from_pretrained('microsoft/wavlm-large')
+            # self.model = WavLMModel.from_pretrained('microsoft/wavlm-large')
         if self.feature not in valid_features:
             raise ValueError("Invalid Feature: " + str(self.feature))
 
@@ -111,9 +111,9 @@ class AudioProcessor(object):
         wav, sample_rate = torchaudio.load(path, normalize=self.normalize)
         # print(f"LOADED WAV: {path}")
         # resample audio for specific samplerate, skip empty file
-        # if sample_rate != self.sample_rate and wav.nelement() != 0:
-        #     print(f"Resampling audio from {path}")
-        #     resample = torchaudio.transforms.Resample(
-        #         sample_rate, self.sample_rate)
-        #     wav = resample(wav)
+        if sample_rate != self.sample_rate and wav.nelement() != 0:
+            # print(f"Resampling audio from {path}")
+            resample = torchaudio.transforms.Resample(
+                sample_rate, self.sample_rate)
+            wav = resample(wav)
         return wav

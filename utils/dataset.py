@@ -157,7 +157,7 @@ class Dataset(Dataset):
         wav = self.ap.load_wav(wavfile_name)
         print("FILE:", os.path.join(self.dataset_list[idx][0]), wav.shape)
         # if wav.nelement() == 0:
-        #     # print(f"File {wavfile_name} is empty, skipping")
+        #     print(f"File {wavfile_name} is empty, skipping")
         #     return None
         class_name = self.dataset_list[idx][1]
         # print('class before transform', class_name)
@@ -220,7 +220,7 @@ class Dataset(Dataset):
             feature = self.ap.get_feature_from_audio(wav[:,
                 idx:idx+step]).transpose(1, 2)
             target = torch.FloatTensor([class_name])
-        else: #for padding and avgpoling
+        else: # for padding and avgpoling
             # feature shape (Batch_size, n_features, timestamp)
             feature = self.ap.get_feature_from_audio(wav)
             # transpose for (Batch_size, timestamp, n_features)
@@ -341,14 +341,14 @@ def eval_dataloader(c, ap, max_seq_len=None):
 def test_dataloader(c, ap, max_seq_len=None, insert_noise=False, num_additive_noise=0, num_specaug=0):
     return DataLoader(
         dataset=Dataset(c, ap, train=False, test=True,
-        max_seq_len=max_seq_len, test_insert_noise=insert_noise,
-        num_test_additive_noise=num_additive_noise,
-        num_test_specaug=num_specaug),
+            max_seq_len=max_seq_len, test_insert_noise=insert_noise,
+            num_test_additive_noise=num_additive_noise,
+            num_test_specaug=num_specaug),
         collate_fn=teste_collate_fn,
         batch_size=c.test_config['batch_size'], 
         shuffle=False, 
         num_workers=c.test_config['num_workers'],
-        drop_last=True
+        # drop_last=True
     )
 
 
