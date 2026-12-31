@@ -161,6 +161,10 @@ def copy_config_dict(c):
     return config
 
 
+# frames added to max_seq_len when padding, so that slightly longer clips fit
+PADDING_MARGIN = 200
+
+
 def str2bool(value):
     """Type for boolean argparse options (bool("False") is True)."""
     if value.lower() in ("true", "yes", "1"):
