@@ -11,7 +11,7 @@ import numpy as np
 import argparse
 
 from utils.generic_utils import load_config, save_config_file
-from utils.generic_utils import set_init_dict
+from utils.generic_utils import set_init_dict, str2bool
 
 from utils.generic_utils import NoamLR, binary_acc
 
@@ -63,7 +63,7 @@ def run_val_train(experiment_dir, batch_size, num_workers, simples_vote, cuda=Tr
         fold_dir = os.path.join(experiment_dir, f)
         if os.path.isfile(fold_dir):
             continue
-        f1, uar, acc_c, acc_p = run_test_all_seeds(fold_dir, 'eval', '', batch_size, num_workers, simples_vote, '', cuda=True, debug=True, return_potential=False, return_target=False, return_f1_auc=True)
+        f1, uar, acc_c, acc_p = run_test_all_seeds(fold_dir, 'eval', '', batch_size, num_workers, simples_vote, '', cuda=True, debug=True, return_potential=False, return_target=False, return_f1_auc=True, insert_noise=False, num_additive_noise=0)
         uars.append(uar)
         f1s.append(f1)
         accs_control.append(acc_c)
@@ -85,7 +85,7 @@ def run_val_train(experiment_dir, batch_size, num_workers, simples_vote, cuda=Tr
         fold_dir = os.path.join(experiment_dir, f)
         if os.path.isfile(fold_dir):
             continue
-        f1, uar, acc_c, acc_p = run_test_all_seeds(fold_dir, 'train', '', batch_size, num_workers, simples_vote, '', cuda=True, debug=True, return_potential=False, return_target=False, return_f1_auc=True)
+        f1, uar, acc_c, acc_p = run_test_all_seeds(fold_dir, 'train', '', batch_size, num_workers, simples_vote, '', cuda=True, debug=True, return_potential=False, return_target=False, return_f1_auc=True, insert_noise=False, num_additive_noise=0)
         uars.append(uar)
         f1s.append(f1)
         accs_control.append(acc_c)
@@ -108,9 +108,9 @@ if __name__ == '__main__':
                         help="Batch size for test")
     parser.add_argument('--num_workers', type=int, default=10,
                         help="Number of Workers for test data load")
-    parser.add_argument('--debug', type=bool, default=True,
+    parser.add_argument('--debug', type=str2bool, default=True,
                         help=" Print classification error")
-    parser.add_argument('--simples_vote', type=bool, default=False,
+    parser.add_argument('--simples_vote', type=str2bool, default=False,
                         help="If True use simple vote, else use composite vote, default False")
                         
     args = parser.parse_args()

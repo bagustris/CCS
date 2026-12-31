@@ -6,7 +6,7 @@ import torch.nn as nn
 import torch.nn.functional as F
 from utils.generic_utils import Mish
 
-from utils.generic_utils import SpecAugmentation, do_mixup, set_init_dict
+from utils.generic_utils import SpecAugmentation, do_mixup, set_init_dict, PADDING_MARGIN
 
 
 class SpiraConvV4(nn.Module):
@@ -17,6 +17,9 @@ class SpiraConvV4(nn.Module):
         self.audio = self.config['audio']
         self.temporal_control = self.config.dataset['temporal_control']
         self.max_seq_len = self.config.dataset['max_seq_len']
+        if self.temporal_control == 'padding':
+            # the dataset pads the clips to this length
+            self.max_seq_len += PADDING_MARGIN
 
         if 'kernel_sizes' in self.config.model:
             kernel_sizes = self.config.model['kernel_sizes']
@@ -122,6 +125,9 @@ class SpiraConvV2(nn.Module):
         self.audio = self.config['audio']
         self.temporal_control = self.config.dataset['temporal_control']
         self.max_seq_len = self.config.dataset['max_seq_len']
+        if self.temporal_control == 'padding':
+            # the dataset pads the clips to this length
+            self.max_seq_len += PADDING_MARGIN
         print("Model Inicialized With Feature %s "%self.config.audio['feature'])
         if self.config.audio['feature'] == 'spectrogram':
             self.num_feature = self.config.audio['num_freq']

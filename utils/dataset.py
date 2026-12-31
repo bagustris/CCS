@@ -13,7 +13,7 @@ import torchaudio
 # import wavfile
 import glob
 
-from utils.generic_utils import SpecAugmentation
+from utils.generic_utils import SpecAugmentation, PADDING_MARGIN
 
 
 class AugmentWAV(object):
@@ -230,7 +230,7 @@ class Dataset(Dataset):
             feature = feature.reshape(feature.shape[1:])
             if self.c.dataset['temporal_control'] == 'padding':
                 # padding for max sequence 
-                zeros = torch.zeros(self.max_seq_len + 200 - feature.size(0),
+                zeros = torch.zeros(self.max_seq_len + PADDING_MARGIN - feature.size(0),
                                     feature.size(1))
                 # append zeros before features
                 feature = torch.cat([feature, zeros], 0)
@@ -254,7 +254,8 @@ class Dataset(Dataset):
                 if self.c.dataset['temporal_control'] == 'padding':
                     # padding for max sequence 
                     zeros = torch.zeros(feature.size(0),
-                        self.max_seq_len - feature.size(1), feature.size(2))
+                        self.max_seq_len + PADDING_MARGIN - feature.size(1),
+                        feature.size(2))
                     # append zeros before features
                     feature = torch.cat([feature, zeros], 1)
                 # print(feature.shape)
@@ -278,7 +279,7 @@ class Dataset(Dataset):
                 features_aug = self.spec_augmenter(features_aug.unsqueeze(1), test=True).squeeze(1)
                 if self.c.dataset['temporal_control'] == 'padding':
                     # padding for max sequence 
-                    zeros = torch.zeros(features_aug.size(0), self.max_seq_len - features_aug.size(1),features_aug.size(2))
+                    zeros = torch.zeros(features_aug.size(0), self.max_seq_len + PADDING_MARGIN - features_aug.size(1), features_aug.size(2))
                     # append zeros before features
                     features_aug = torch.cat([features_aug, zeros], 1)
                 # print("end..:", features_aug.shape, targets_aug.shape)

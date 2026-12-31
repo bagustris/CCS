@@ -14,4 +14,4 @@ class TensorboardWriter(SummaryWriter):
 
         if test_balanced_loss is not None and test_balanced_acc is not None:
             self.add_scalar('validation_balanced_loss', test_balanced_loss, step)
-            self.add_scalar('validation_balanced_loss', test_balanced_acc, step)
+            self.add_scalar('validation_balanced_acc', test_balanced_acc, step)

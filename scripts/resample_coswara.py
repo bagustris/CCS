@@ -29,6 +29,7 @@ for file in files:
 		if probab > 0.8:
 		# normalize the audio file
 			y_norm = librosa.util.normalize(y)
+			y_re = y_norm
 			# resample to 16000 Hz
 			if sr != 16000:
 				y_re = librosa.resample(y_norm, orig_sr=sr, target_sr=16000)

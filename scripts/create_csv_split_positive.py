@@ -63,11 +63,11 @@ CompData_train = CompData_train.sample(frac=1).reset_index(drop=True)
 CosData_train = CosData.iloc[0:-117]
 VidData_train = VidData.iloc[0:-109]
 
-train = pd.concat([CosData_train, VidData_train, CompData_train])
+train = pd.concat([CosData_train, VidData_train, CompData_train], ignore_index=True)
 # print(train['covid_status'])
 for index, row in train.iterrows():
     if row['label'] in ['COVID-19', 'positive_mild',
-        'positive_moderate', 'positive_symp']:
+        'positive_moderate', 'positive_asymp', 'positive']:
         train.loc[index, 'label'] = 'positive'
     else:
         train.loc[index, 'label'] = 'negative'
@@ -91,11 +91,11 @@ CompData_dev = CompData_dev.sample(frac=1).reset_index(drop=True)
 CosData_dev = CosData.iloc[-117:]
 VidData_dev = VidData.iloc[-109:]
 
-dev = pd.concat([CosData_dev, VidData_dev, CompData_dev])
+dev = pd.concat([CosData_dev, VidData_dev, CompData_dev], ignore_index=True)
 # print(dev['covid_status'])
 for index, row in dev.iterrows():
     if row['label'] in ['COVID-19', 'positive_mild',
-                        'positive_moderate', 'positive_asymp']:
+                        'positive_moderate', 'positive_asymp', 'positive']:
         dev.loc[index, 'label'] = 'positive'
     else:
         dev.loc[index, 'label'] = 'negative'
@@ -108,7 +108,7 @@ df_test = pd.read_csv(
     '/groups/gac50538/ComParE2021_CCS/lab/metaData_CCS_test.csv')
 CompData_test = pd.DataFrame(columns=['filename', 'label'])
 CompData_test['filename'] = compare + '/' + df_test['filename']
-CompData_test['label'] = df_dev['label']
+CompData_test['label'] = df_test['label']
 CompData_test = CompData_test.sample(frac=1).reset_index(drop=True)
 
 CompData_test.to_csv('../csv/test_dataset.csv',

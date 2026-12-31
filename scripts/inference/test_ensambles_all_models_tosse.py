@@ -61,7 +61,7 @@ def run_ensamble_multi_exp(experiment_dirs, test_csv, test_root_dir, batch_size,
         wav_files.append(wav_paths)
         # process each classify result
         if simples_vote:
-            vote = np.array(votes).round()
+            vote = np.array(vote).round()
         votes.append(vote)
 
         # integrity check
@@ -163,7 +163,7 @@ if __name__ == '__main__':
     parser.add_argument('--num_specaug', type=int, default=0,
                         help=" Number of SpecAug noise, default 0 (desable)")                    
                         
-    parser.add_argument("--noisetypes", type=list, default=["noise"],
+    parser.add_argument("--noisetypes", type=str, nargs="+", default=["noise"],
                         help="Musan noise types, default noise")
 
     parser.add_argument("--musan_path", type=str, default="../musan/",

@@ -36,7 +36,7 @@ CompData_train = pd.read_csv('../csv/train_c_cd.csv')
 limiter = int(CosData.shape[0]*0.8)
 CosData_train = CosData.iloc[0:limiter]
 
-train = pd.concat([CosData_train, CompData_train])
+train = pd.concat([CosData_train, CompData_train], ignore_index=True)
 
 # standardize label to positive and negative
 for index, row in train.iterrows():
@@ -55,7 +55,7 @@ CompData_dev =  pd.read_csv('../csv/dev_c_cd.csv')
 # validation data for Coughvid = 288:
 CosData_dev = CosData.iloc[limiter:]
 
-dev = pd.concat([CosData_dev, CompData_dev])
+dev = pd.concat([CosData_dev, CompData_dev], ignore_index=True)
 # print(dev['covid_status'])
 for index, row in dev.iterrows():
     if row['label'] in ['COVID-19', 'positive_mild',
