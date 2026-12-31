@@ -11,7 +11,7 @@ import numpy as np
 import argparse
 
 from utils.generic_utils import load_config, save_config_file
-from utils.generic_utils import set_init_dict
+from utils.generic_utils import set_init_dict, str2bool
 
 from utils.generic_utils import NoamLR, binary_acc
 
@@ -212,7 +212,7 @@ def run_test(
         except Exception as e:
             raise ValueError(
                 "You need pass a valid checkpoint, may be you need check your config.json because of this checkpoint cause the error: "
-                + e
+                + str(e)
             )
         step = checkpoint["step"]
     else:
@@ -281,7 +281,7 @@ if __name__ == "__main__":
         help="Number of Workers for test data load",
     )
     parser.add_argument(
-        "--no_insert_noise", type=bool, default=True, help=" No insert noise in test ?"
+        "--no_insert_noise", type=str2bool, default=True, help=" No insert noise in test ?"
     )
     parser.add_argument(
         "--num_noise_control",
@@ -296,7 +296,7 @@ if __name__ == "__main__":
         help="Number of Noise for insert in patient",
     )
     parser.add_argument(
-        "--debug", type=bool, default=True, help=" Print classification error"
+        "--debug", type=str2bool, default=True, help=" Print classification error"
     )
 
     args = parser.parse_args()
