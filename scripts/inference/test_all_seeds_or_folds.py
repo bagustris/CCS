@@ -11,7 +11,7 @@ import numpy as np
 import argparse
 
 from utils.generic_utils import load_config, save_config_file
-from utils.generic_utils import set_init_dict
+from utils.generic_utils import set_init_dict, str2bool
 
 from utils.generic_utils import NoamLR, binary_acc
 
@@ -121,7 +121,7 @@ def test(ap, model, c, testloader,  cuda, confusion_matrix=False, debug=False, s
 
             names += name
     
-    return preds, targets, name
+    return preds, targets, names
 
 def run_test_all_kfolds(experiment_dir, test_csv, test_root_dir, batch_size, num_workers, simples_vote, output_csv, cuda=True, debug=False, return_target=False, return_potential=False, insert_noise=False, num_additive_noise=0, num_specaug=0, noisetypes=None, musan_path=None):
     folds = os.listdir(experiment_dir)
@@ -144,7 +144,7 @@ def run_test_all_kfolds(experiment_dir, test_csv, test_root_dir, batch_size, num
         wav_files.append(wav_paths)
         # process each classify result
         if simples_vote:
-            vote = np.array(votes).round()
+            vote = np.array(vote).round()
         votes.append(vote)
 
         # integrity check
@@ -234,7 +234,7 @@ def run_test_all_seeds(experiment_dir, test_csv, test_root_dir, batch_size, num_
         if os.path.isfile(run_dir):
             continue
         model_name = os.listdir(run_dir)[0]
-        checkpoint_path = os.path.join(run_dir, model_name, 'best_checkpoint.pt')
+        checkpoint_path = os.path.join(run_dir, model_name, 'checkpoint_best.pt')
         config_path = os.path.join(run_dir, model_name, 'config.json')
 
         c = load_config(config_path)
@@ -242,10 +242,8 @@ def run_test_all_seeds(experiment_dir, test_csv, test_root_dir, batch_size, num_
         # if none compute evaluation
         if test_csv == 'eval':
             c.dataset['test_csv'] =  c.dataset['eval_csv'] 
-            c.dataset['test_data_root_path'] = c.dataset['eval_data_root_path']
         elif test_csv == 'train':
             c.dataset['test_csv'] =  c.dataset['train_csv'] 
-            c.dataset['test_data_root_path'] = c.dataset['train_data_root_path']
         else:
             c.dataset['test_csv'] = test_csv
             c.dataset['test_data_root_path'] = test_root_dir
@@ -278,7 +276,7 @@ def run_test_all_seeds(experiment_dir, test_csv, test_root_dir, batch_size, num_
                 model.load_state_dict(checkpoint['model'])
                 print("Model Sucessful Load !")
             except Exception as e:
-                raise ValueError("You need pass a valid checkpoint, may be you need check your config.json because de the of this checkpoint cause the error: "+ e) 
+                raise ValueError("You need pass a valid checkpoint, may be you need check your config.json because de the of this checkpoint cause the error: "+ str(e))
         # blockPrint()
         # convert model from cuda
         if cuda:
@@ -392,7 +390,7 @@ if __name__ == '__main__':
                         help="Number of Workers for test data load")
     parser.add_argument('--debug', type=int, default=1,
                         help=" Print classification error")
-    parser.add_argument('--simples_vote', type=bool, default=False,
+    parser.add_argument('--simples_vote', type=str2bool, default=False,
                         help="If True use simple vote, else use composite vote, default False")
     parser.add_argument('--output_csv', type=str, default=None,
                         help="CSV output")
@@ -403,7 +401,7 @@ if __name__ == '__main__':
     parser.add_argument('--num_specaug', type=int, default=0,
                         help=" Number of SpecAug noise, default 0 (desable)")                    
                         
-    parser.add_argument("--noisetypes", type=list, default=["noise"],
+    parser.add_argument("--noisetypes", type=str, nargs="+", default=["noise"],
                         help="Musan noise types, default noise")
 
     parser.add_argument("--musan_path", type=str, default="../musan/",
