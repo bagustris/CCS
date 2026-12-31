@@ -321,6 +321,9 @@ if __name__ == "__main__":
     c.test_config["batch_size"] = args.batch_size
     c.test_config["num_workers"] = args.num_workers
     max_seq_len = c.dataset["max_seq_len"]
+    # one_window in test use overlapping
+    if c.dataset["temporal_control"] == "one_window":
+        c.dataset["temporal_control"] = "overlapping"
 
     test_dataloader = test_dataloader(c, ap, max_seq_len=max_seq_len)
 
