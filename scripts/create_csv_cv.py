@@ -35,7 +35,7 @@ CompData_train = pd.read_csv('../csv/train_c.csv')
 limiter = int(VidData.shape[0]*0.8)
 VidData_train = VidData.iloc[:limiter]
 
-train = pd.concat([VidData_train, CompData_train])
+train = pd.concat([VidData_train, CompData_train], ignore_index=True)
 
 # standardize label to positive and negative
 for index, row in train.iterrows():
@@ -54,7 +54,7 @@ CompData_dev =  pd.read_csv('../csv/dev_c.csv')
 # validation data for Coughvid 0.8 to end :
 VidData_dev = VidData.iloc[limiter:]
 
-dev = pd.concat([VidData_dev, CompData_dev])
+dev = pd.concat([VidData_dev, CompData_dev], ignore_index=True)
 # print(dev['covid_status'])
 for index, row in dev.iterrows():
     if row['label'] in ['COVID-19', 'positive_mild',

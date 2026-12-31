@@ -63,7 +63,7 @@ CompData_train = CompData_train.sample(frac=1).reset_index(drop=True)
 CosData_train = CosData.iloc[0:-117]
 VidData_train = VidData.iloc[0:-109]
 
-train = pd.concat([CosData_train, VidData_train, CompData_train])
+train = pd.concat([CosData_train, VidData_train, CompData_train], ignore_index=True)
 # print(train['covid_status'])
 for index, row in train.iterrows():
     if row['label'] in ['COVID-19', 'positive_mild',
@@ -91,7 +91,7 @@ CompData_dev = CompData_dev.sample(frac=1).reset_index(drop=True)
 CosData_dev = CosData.iloc[-117:]
 VidData_dev = VidData.iloc[-109:]
 
-dev = pd.concat([CosData_dev, VidData_dev, CompData_dev])
+dev = pd.concat([CosData_dev, VidData_dev, CompData_dev], ignore_index=True)
 # print(dev['covid_status'])
 for index, row in dev.iterrows():
     if row['label'] in ['COVID-19', 'positive_mild',
